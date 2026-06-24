@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ไล่กล้อง (Pro Edition)</title>
+    <style>
+        body { font-family: sans-serif; padding: 15px; max-width: 500px; margin: auto; }
+        .input-box { border: 1px solid #ccc; padding: 10px; margin-bottom: 15px; border-radius: 8px; }
+        .time-row { display: flex; gap: 5px; margin-top: 5px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 15px; background: #007bff; color: white; border: none; border-radius: 8px; font-size: 16px; }
+        .result { background: #e7f3ff; padding: 15px; margin-top: 20px; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>🔍 ไล่กล้อง</h2>
+
+    <div id="inputs">
+        <div class="input-box">
+            <label>เวลาที่กล้อง (YYYY-MM-DD HH:mm:ss):</label>
+            <input type="text" id="camTime" placeholder="2026-06-24 10:00:00">
+        </div>
+        <div class="input-box">
+            <label>เวลาจริง (YYYY-MM-DD HH:mm:ss):</label>
+            <input type="text" id="realTime" placeholder="2026-06-24 10:05:00">
+        </div>
+        <div class="input-box">
+            <label>น่าจะถึงที่นี่ (YYYY-MM-DD HH:mm:ss):</label>
+            <input type="text" id="targetTime" placeholder="2026-06-24 12:00:00">
+        </div>
+    </div>
+
+    <button onclick="calculate()">คำนวณเวลา</button>
+
+    <div class="result" id="output"></div>
+
+    <script>
+        function calculate() {
+            const cam = new Date(document.getElementById('camTime').value);
+            const real = new Date(document.getElementById('realTime').value);
+            const target = new Date(document.getElementById('targetTime').value);
+
+            const diffMs = real - cam;
+            const diffSecTotal = Math.abs(diffMs / 1000);
+            
+            const days = Math.floor(diffSecTotal / 86400);
+            const hours = Math.floor((diffSecTotal % 86400) / 3600);
+            const minutes = Math.floor((diffSecTotal % 3600) / 60);
+            const seconds = Math.floor(diffSecTotal % 60);
+
+            const resultTime = new Date(target.getTime() - diffMs);
+
+            document.getElementById('output').innerHTML = `
+                คลาดเคลื่อน: ${days} วัน ${hours} ชม. ${minutes} นาที ${seconds} วินาที<br><br>
+                เวลาที่ต้องดู: ${resultTime.getFullYear()}-${(resultTime.getMonth()+1).toString().padStart(2,'0')}-${resultTime.getDate().toString().padStart(2,'0')} 
+                ${resultTime.getHours().toString().padStart(2,'0')}:${resultTime.getMinutes().toString().padStart(2,'0')}:${resultTime.getSeconds().toString().padStart(2,'0')}
+            `;
+        }
+    </script>
+</body>
+</html>
